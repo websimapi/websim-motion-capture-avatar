@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import * as tf from '@tensorflow/tfjs';
-import * as poseDetection from '@tensorflow-models/pose-detection';
+import * as tf from 'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.13.0/dist/tf.min.js';
+import * as poseDetection from 'https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection@2.1.3/dist/pose-detection.js';
 
 // DOM elements
 const sceneContainer = document.getElementById('scene-container');
@@ -90,6 +90,9 @@ async function init() {
         // Show loading screen
         loadingElement.style.display = 'flex';
 
+        // Wait for TensorFlow to be ready
+        await tf.ready();
+        
         // Create pose detector
         model = poseDetection.SupportedModels.BlazePose;
         const detectorConfig = {
