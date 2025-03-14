@@ -90,9 +90,6 @@ async function init() {
         // Show loading screen
         loadingElement.style.display = 'flex';
 
-        // Load TensorFlow.js model
-        await tf.ready();
-        
         // Create pose detector
         model = poseDetection.SupportedModels.BlazePose;
         const detectorConfig = {
@@ -522,4 +519,3 @@ function showError(message) {
 
 // Initialize the application when the page loads
 window.addEventListener('DOMContentLoaded', init);
-
